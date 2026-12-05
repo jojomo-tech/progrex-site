@@ -167,3 +167,4 @@ header nav .dd>button,header nav>a{white-space:nowrap;padding:10px 10px!importan
 @media(max-width:1000px){.fl-track{display:none}}
 /* menus : dernier menu aligné à droite */
 header nav .dd:last-child .menu{left:auto;right:-120px;translate:none}
+.bub .fl-sec{margin-top:14px}.bub .fl-liv{margin:14px 0 4px}.bub .fl-acts li{font-size:14px}
