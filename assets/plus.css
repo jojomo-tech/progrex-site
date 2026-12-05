@@ -1,0 +1,45 @@
+/* ProgreX « plus » (2026-12-05) : couche d'améliorations inspirée des ressources de Joël
+   (~/ProgreX/ressources/RESSOURCES.md). Rien ici ne modifie le contenu : effets seulement.
+   - Fontsource : Geist et Open Sans hébergées sur le site (plus de Google Fonts)
+   - Aceternity UI : halo qui suit la souris (card spotlight) + bordure animée (moving border)
+   - Box Shadows (Aceternity) : ombres en couches sur les cartes blanches
+   - Easing Wizard : courbe « expo out » pour les survols
+   - Hugeicons : icônes de la page fondateur */
+@font-face{font-family:"Geist";src:url("fonts/geist.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sans";src:url("fonts/open-sans.woff2") format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+
+:root{--px-ease:cubic-bezier(.16,1,.3,1);
+  --px-shadow:0 1px 1px rgba(10,52,66,.04),0 2px 4px rgba(10,52,66,.04),0 8px 16px rgba(10,52,66,.05),0 24px 48px -12px rgba(10,52,66,.12);
+  --px-shadow-up:0 1px 1px rgba(10,52,66,.05),0 4px 8px rgba(10,52,66,.06),0 16px 32px rgba(10,52,66,.08),0 40px 80px -20px rgba(29,134,170,.28)}
+
+/* Halo qui suit la souris */
+.px-spot{position:relative;isolation:isolate}
+.px-spot>.px-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s var(--px-ease);
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(29,134,170,.16),transparent 60%)}
+.px-spot.px-dark>.px-glow{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(124,192,214,.20),transparent 60%)}
+.px-spot:hover>.px-glow{opacity:1}
+
+/* Ombres en couches + légère élévation au survol (cartes claires) */
+.px-lift{box-shadow:var(--px-shadow);transition:transform .6s var(--px-ease),box-shadow .6s var(--px-ease),border-color .6s var(--px-ease)}
+.px-lift:hover{transform:translateY(-4px);box-shadow:var(--px-shadow-up);border-color:rgba(29,134,170,.35)}
+
+/* Bordure animée sur les boutons principaux */
+@property --px-a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.px-border{position:relative}
+.px-border::before{content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  background:conic-gradient(from var(--px-a),transparent 0deg,#7cc0d6 40deg,#1d86aa 80deg,transparent 140deg,transparent 360deg);
+  animation:px-spin 3.2s linear infinite}
+@keyframes px-spin{to{--px-a:360deg}}
+.btn{transition:transform .5s var(--px-ease),box-shadow .5s var(--px-ease)}
+.btn:hover{box-shadow:0 10px 30px -10px rgba(29,134,170,.55)}
+
+/* Icônes Hugeicons (page fondateur) */
+.px-ic{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:#eef4f6;color:#1d86aa;
+  transition:background .5s var(--px-ease),color .5s var(--px-ease),transform .6s var(--px-ease)}
+.px-ic svg{width:24px;height:24px}
+.pb:hover .px-ic,.sk:hover .px-ic{background:#0a3442;color:#fff;transform:rotate(-6deg) scale(1.06)}
+.pb-head{display:flex;align-items:center;justify-content:space-between}
+.sk .px-ic{margin-bottom:14px}
+
+@media (prefers-reduced-motion:reduce){.px-border::before{animation:none}.px-lift:hover{transform:none}}
+@media (hover:none){.px-spot>.px-glow{display:none}}
