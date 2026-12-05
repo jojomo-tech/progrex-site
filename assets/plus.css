@@ -46,3 +46,50 @@
 .dark .ico.icl,.probdark .ico.icl,.whoc.b .ico.icl,.svc.feat .ico.icl,.dark .pic.icl{background:rgba(255,255,255,.08)!important;color:#7cc0d6!important}
 .dark *:hover>.ico.icl,.probdark *:hover>.ico.icl,.svc.feat:hover .ico.icl{background:#1d86aa!important;color:#fff!important}
 footer .ico.icl,.ft-act .ico.icl{width:34px!important;height:34px!important;padding:6px!important;background:none!important}
+
+/* ===== v16 (2026-12-05) : profils remplacés par des icônes, déroulés structurés ===== */
+/* Menus déroulants : tuile d'icône */
+#hd .menu .mi{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:#eef4f6;color:#1d86aa;display:inline-flex;align-items:center;justify-content:center;transition:background .4s var(--px-ease),color .4s var(--px-ease)}
+#hd .menu .mi svg{width:22px;height:22px}
+#hd .menu a:hover .mi{background:#0a3442;color:#fff}
+/* Panneau d'en-tête des pages */
+.hpanel{align-self:center;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:22px;backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.hp-top{display:flex;align-items:center;gap:16px}
+.hp-ic{width:64px;height:64px;border-radius:18px;background:#1d86aa;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 12px 30px -8px rgba(29,134,170,.7)}
+.hp-ic svg{width:32px;height:32px}
+.hp-top b{display:block;color:#fff;font-size:22px;font-weight:600;letter-spacing:-.02em}.hp-top small{color:#9fb0b6;font-size:14px}
+.hpanel ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hpanel li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);color:#e6eef1;font-size:15px}
+.hpanel li span{font-size:12px;font-weight:600;color:#7cc0d6;letter-spacing:.08em}
+.hpanel .link{color:#fff}
+/* Déroulé en quatre étapes */
+.flow4{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:fl;position:relative}
+.fl-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--px-shadow)}
+.fl-step:not(:last-child)::after{content:"";position:absolute;top:46px;right:-17px;width:18px;height:2px;background:#1d86aa;opacity:.5}
+.fl-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.fl-ic{width:48px;height:48px;border-radius:14px;background:#eef4f6;color:#1d86aa;display:inline-flex;align-items:center;justify-content:center;transition:background .5s var(--px-ease),color .5s var(--px-ease)}
+.fl-ic svg{width:24px;height:24px}
+.fl-step:hover .fl-ic{background:#0a3442;color:#fff}
+.fl-n{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1d86aa}
+.fl-step p{margin:0;color:#5b6468;font-size:15px;line-height:1.55}
+.fl-step .tcs{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fl-step .tcs small{width:100%;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7478;font-weight:600}
+.flow4+.xteam{margin-top:22px}
+/* Organisation par pôles */
+.org4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.org-p{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--px-shadow);transition:transform .6s var(--px-ease),box-shadow .6s var(--px-ease)}
+.org-p:hover{transform:translateY(-4px);box-shadow:var(--px-shadow-up)}
+.org-ic{width:52px;height:52px;border-radius:15px;background:#eef4f6;color:#1d86aa;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;transition:background .5s var(--px-ease),color .5s var(--px-ease)}
+.org-ic svg{width:26px;height:26px}.org-p:hover .org-ic{background:#0a3442;color:#fff}
+.org-p b{font-size:22px;font-weight:600;letter-spacing:-.02em;color:#0b0b0b}.org-p b em{font-style:normal;color:#1d86aa}
+.org-p small{color:#5b6468;font-size:15px}.org-p .link{margin-top:auto;padding-top:10px}
+.team-org .to-ext{margin-top:16px}
+/* Page Expertises : icône à la place du personnage */
+.exp-ic{aspect-ratio:1/1;border-radius:18px;background:linear-gradient(150deg,#0a3442,#062631);display:flex;align-items:center;justify-content:center;color:#7cc0d6}
+.exp-ic span{width:42%;height:42%;display:block}.exp-ic svg{width:100%;height:100%}
+.expc:hover .exp-ic{color:#fff}
+/* Simulateur de l'accueil : icône du pôle */
+.pb-xic{width:44px;height:44px;border-radius:12px;background:rgba(29,134,170,.15);color:#7cc0d6;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pb-xic svg{width:22px;height:22px}
+@media(max-width:1000px){.flow4,.org4{grid-template-columns:1fr 1fr}.fl-step::after{display:none}}
+@media(max-width:640px){.flow4,.org4{grid-template-columns:1fr}.hpanel{padding:22px}}
