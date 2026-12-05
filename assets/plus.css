@@ -1,7 +1,7 @@
 /* ProgreX « plus » (2026-12-05) : couche d'améliorations inspirée des ressources de Joël
    (~/ProgreX/ressources/RESSOURCES.md). Rien ici ne modifie le contenu : effets seulement.
    - Fontsource : Geist et Open Sans hébergées sur le site (plus de Google Fonts)
-   - Aceternity UI : halo qui suit la souris (card spotlight) + bordure animée (moving border)
+   - Aceternity UI : bordure animée (moving border). Halo au survol retiré à la demande de Joël (2026-12-05)
    - Box Shadows (Aceternity) : ombres en couches sur les cartes blanches
    - Easing Wizard : courbe « expo out » pour les survols
    - Hugeicons : icônes de la page fondateur */
@@ -12,16 +12,12 @@
   --px-shadow:0 1px 1px rgba(10,52,66,.04),0 2px 4px rgba(10,52,66,.04),0 8px 16px rgba(10,52,66,.05),0 24px 48px -12px rgba(10,52,66,.12);
   --px-shadow-up:0 1px 1px rgba(10,52,66,.05),0 4px 8px rgba(10,52,66,.06),0 16px 32px rgba(10,52,66,.08),0 40px 80px -20px rgba(29,134,170,.28)}
 
-/* Halo qui suit la souris */
-.px-spot{position:relative;isolation:isolate}
-.px-spot>.px-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s var(--px-ease);
-  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(29,134,170,.16),transparent 60%)}
-.px-spot.px-dark>.px-glow{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(124,192,214,.20),transparent 60%)}
-.px-spot:hover>.px-glow{opacity:1}
 
 /* Ombres en couches + légère élévation au survol (cartes claires) */
 .px-lift{box-shadow:var(--px-shadow);transition:transform .6s var(--px-ease),box-shadow .6s var(--px-ease),border-color .6s var(--px-ease)}
 .px-lift:hover{transform:translateY(-4px);box-shadow:var(--px-shadow-up);border-color:rgba(29,134,170,.35)}
+
+.px-shadow{box-shadow:var(--px-shadow)}
 
 /* Bordure animée sur les boutons principaux */
 @property --px-a{syntax:"<angle>";initial-value:0deg;inherits:false}
@@ -42,4 +38,11 @@
 .sk .px-ic{margin-bottom:14px}
 
 @media (prefers-reduced-motion:reduce){.px-border::before{animation:none}.px-lift:hover{transform:none}}
-@media (hover:none){.px-spot>.px-glow{display:none}}
+
+/* Icônes du site au style « page fondateur » (Hugeicons dans une tuile), demandé par Joël le 2026-12-05 */
+.ico.icl,.pic.icl{width:48px!important;height:48px!important;padding:12px!important;border-radius:14px!important;background:#eef4f6!important;color:#1d86aa!important;
+  transition:background .5s var(--px-ease),color .5s var(--px-ease),transform .6s var(--px-ease)!important}
+*:hover>.ico.icl,*:hover>.pic.icl,a:hover .ico.icl,.px-lift:hover .ico.icl{background:#0a3442!important;color:#fff!important;transform:rotate(-6deg) scale(1.06)}
+.dark .ico.icl,.probdark .ico.icl,.whoc.b .ico.icl,.svc.feat .ico.icl,.dark .pic.icl{background:rgba(255,255,255,.08)!important;color:#7cc0d6!important}
+.dark *:hover>.ico.icl,.probdark *:hover>.ico.icl,.svc.feat:hover .ico.icl{background:#1d86aa!important;color:#fff!important}
+footer .ico.icl,.ft-act .ico.icl{width:34px!important;height:34px!important;padding:6px!important;background:none!important}

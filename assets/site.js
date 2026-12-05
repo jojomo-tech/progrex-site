@@ -20,7 +20,9 @@ const I={
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
  factory:'<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M12 17h2M17 17h2"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
  down:'<path d="M6 9l6 6 6-6"/>'};
-window.PX={A,I,ic:n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg>`};
+if(window.PXHI)Object.assign(I,window.PXHI); /* Hugeicons */
+
+window.PX={A,I,ic:n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg>`};
 document.querySelectorAll('[data-ar],[data-go]').forEach(e=>e.innerHTML=A+A);
 document.querySelectorAll('[data-arr]').forEach(e=>e.outerHTML=A);
 /* Icônes 3D ProgreX : tuile pétrole en relief, reflet, pictogramme blanc embossé */
