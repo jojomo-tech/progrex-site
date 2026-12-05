@@ -1093,3 +1093,10 @@ body.still .rn-l li{opacity:1!important;animation:none!important}
 .expc>*{min-width:0}
 @media (max-width:1000px){.expc{grid-template-columns:180px 1fr;gap:24px}.expc>ul{grid-column:1/-1;display:flex!important;flex-wrap:wrap}}
 @media (max-width:560px){.expc{grid-template-columns:1fr;gap:18px;padding:16px}.expc .mascot-frame{max-width:220px}}
+/* Survol sans halo bleu, sur tout le site (demande de Joël, 2026-12-05) */
+.btn:hover{box-shadow:none!important}
+.px-lift:hover{box-shadow:0 1px 1px rgba(10,52,66,.05),0 4px 8px rgba(10,52,66,.06),0 16px 32px rgba(10,52,66,.08)!important;border-color:var(--line)!important}
+.lcirc:hover{border-color:inherit!important}
+.lcirc:hover .lgmono{filter:grayscale(1) brightness(0) invert(1)!important}
+.dom:hover{background:transparent!important;border-color:inherit!important}
+.rk-c:hover{border-color:var(--line)!important}
