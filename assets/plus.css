@@ -192,3 +192,10 @@ header nav .dd:last-child .menu{left:auto;right:-120px;translate:none}
 .ft-soc a.soc{width:auto;height:auto;border:0!important;background:none!important;box-shadow:none!important;border-radius:0;padding:0}
 .ft-soc a.soc svg{width:24px;height:24px}
 .ft-soc a.soc:hover{transform:translateY(-2px);opacity:.85}
+
+/* Organigramme : direction à deux (Joël + Julien) */
+.to-dir:has(.to-duo){max-width:900px}
+.to-duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.to-duo .to-ceo+.to-ceo{border-left:1px solid #ffffff1f;padding-left:28px}
+.to-av.ph img{transform:none!important;object-position:50% 20%!important;filter:grayscale(1)}
+@media(max-width:760px){.to-duo{grid-template-columns:1fr;gap:18px}.to-duo .to-ceo+.to-ceo{border-left:0;padding-left:0;border-top:1px solid #ffffff1f;padding-top:18px}}
